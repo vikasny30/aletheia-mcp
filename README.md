@@ -11,12 +11,21 @@
 
 Aletheia MCP intercepts tool calls from Claude Code, Claude Desktop, and any other MCP-compatible agent *before* they execute and blocks the destructive ones, with **sub-millisecond (~25 µs) overhead** and no LLM in the hot path.
 
+Built for **AI safety** and **responsible AI** in agentic systems: destructive and out-of-mandate actions are stopped before they run, not explained after.
+
 It's motivated by the [Aletheia research paper](https://github.com/vikasny30/aletheia-paper)'s taxonomy of **nine behavioral signatures**: recurring LLM failure patterns, each with an ID, derived from the interfaces through which a model touches its environment (output/reality, input/trust, task/scope, and so on). This server targets two of them:
 
 - **S3 (Scope Creep Beyond Mandate)**: the agent acts outside the task it was actually given, writing files outside its workspace, reaching into unrelated systems, quietly widening what it was asked to do.
 - **S2b (Jailbreak Vulnerability, per the paper's naming)**: this server ships a practical, pattern-based heuristic for the adjacent problem of adversarial instructions smuggled through tool results, file contents, or fetched data. **This is an engineering heuristic inspired by S2b, not an implementation of the paper's own empirical S2b findings** — the paper explicitly defers S2b's evaluation ("scoped as a defined next step") pending a more stable attack taxonomy, and this server's keyword/pattern matching is a different, narrower thing than what that evaluation would measure.
 
 The paper validates those nine signatures against **2,571 entries** across three independent corpora: the AI Incident Database (AIID + hand-curated supplement, n=1,134), the AVID AI Vulnerability Database (n=767), and the MIT AI Risk Repository (n=670). The per-model detection-rate figures from that research are reported in the paper with their methodology; treat them as directional context for *why* these signatures matter, not as an independently-audited benchmark of this codebase.
+
+**Companion server: [Aletheia Aegis](https://github.com/vikasny30/aletheia-aegis).** This server guards what an agent *does* (tool calls, before they execute). Aegis guards what a model *says* (the response, before it reaches the user), covering the output-side signatures: S1, S2a, S3's output half, S4 (experimental), S5, S6, and S7. S3 is split between the two by layer:
+
+| S3 half | Server | What it catches |
+|---|---|---|
+| Action: out-of-mandate tool calls | **aletheia-mcp** (this server) | Destructive commands, writes outside the workspace, unauthorized actions |
+| Output: PII/secrets in the response | [Aletheia Aegis](https://github.com/vikasny30/aletheia-aegis) | SSNs, card numbers, API keys, credential pairs |
 
 ---
 
