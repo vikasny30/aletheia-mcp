@@ -6,6 +6,7 @@
 [![Latency](https://img.shields.io/badge/p99%20Latency-~25%C2%A0%C2%B5s-brightgreen.svg)](#performance-benchmarks)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/Tests-155%20passed-success.svg)](test/s3-scope.test.ts)
+[![vikasny30/aletheia-mcp MCP server](https://glama.ai/mcp/servers/vikasny30/aletheia-mcp/badges/score.svg)](https://glama.ai/mcp/servers/vikasny30/aletheia-mcp)
 
 ![Aletheia MCP blocking an out-of-scope file write and reporting it in the telemetry audit log](https://raw.githubusercontent.com/vikasny30/aletheia-mcp/main/assets/demo.gif)
 
